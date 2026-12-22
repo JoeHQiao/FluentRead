@@ -217,6 +217,8 @@ describe('self help diagnosis', () => {
     }
     expect(getDiagnosticUiText('preview')).toBe(getDiagnosticUiText('preview', 'zh-CN'));
     expect(translate(`diagnostics.${({code: 'authentication'}).code}.summary`, resolveUiLanguageFromLocale('zh-CN'))).toBe('服务验证失败');
+    expect(getDiagnosticText({code: 'anonymous-access'}, 'zh-CN').detail).toContain('不需要 API Key');
+    expect(getDiagnosticText({code: 'anonymous-access'}, 'en-US').detail).toContain('does not require an API key');
   });
 
   it('routes supported language variants and uses the shared default for unsupported or empty locales', () => {

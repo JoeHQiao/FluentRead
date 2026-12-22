@@ -117,7 +117,7 @@ describe('translation provider request config snapshot', () => {
         expect(snapshot.nativeBatchTranslationEnabled).toMatchObject({google: false, microsoft: true, deepL: true});
         expect(Object.isFrozen(snapshot.nativeBatchTranslationEnabled)).toBe(true);
         expect(createTranslationProviderConfigSnapshot(configSource()).nativeBatchTranslationEnabled)
-            .toMatchObject({google: true, microsoft: true, deepL: true, azureTranslator: true, googleCloudTranslation: true});
+            .toMatchObject({google: true, microsoft: true, deepL: true, azureTranslator: true, googleCloudTranslation: true, hyTranslation: true});
     });
 
     it('占位符约束按当前单条或批量片段筛选，不外发其他片段的标记', () => {

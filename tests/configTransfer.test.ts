@@ -62,7 +62,7 @@ describe('configuration transfer helpers', () => {
     const {nativeBatchTranslationEnabled: _removed, ...legacy} = exported
     expect(prepareConfigForImport(legacy, current).nativeBatchTranslationEnabled).toEqual(new Config().nativeBatchTranslationEnabled)
     expect(prepareConfigForImport({...legacy, nativeBatchTranslationEnabled: {google: 'false', microsoft: false, openai: false}}, current).nativeBatchTranslationEnabled).toEqual({
-      google: true, microsoft: false, deepL: true, azureTranslator: true, googleCloudTranslation: true,
+      google: true, microsoft: false, deepL: true, azureTranslator: true, googleCloudTranslation: true, hyTranslation: true,
     })
   })
   it('导出导入保留全部节点设置，旧备份与损坏值回到正文识别', () => {

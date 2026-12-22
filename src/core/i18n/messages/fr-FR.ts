@@ -3003,4 +3003,6 @@ export const frFRLegacyText: Readonly<Record<string, string>> = {
     "免费": "Gratuit",
     "B站翻译": "Traduction Bilibili",
     "官方免费文本 API，Index-Translate-35B-A3B，无需密钥": "API officielle gratuite de traduction de texte, Index-Translate-35B-A3B, sans clé API",
+    "腾讯Hy翻译": "Traduction Tencent Hy",
+    "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。": "Service de traduction Web Hunyuan Hy. Le texte de la page et un identifiant d’appareil pour la connexion anonyme sont envoyés à Tencent ; aucune clé API n’est requise.",
 };

@@ -57,6 +57,8 @@ const EXPECTED_PROVIDER_FILES = [
     'googleImageContext.ts',
     'googleRequestGate.ts',
     'hunyuan-translation.ts',
+    'hy-translation.ts',
+    'hyTranslationSession.ts',
     'local-translation.ts',
     'microsoft.ts',
     'microsoftTransport.ts',

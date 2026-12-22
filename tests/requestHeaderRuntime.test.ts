@@ -29,7 +29,7 @@ describe('后台请求头同步屏障', () => {
         await vi.waitFor(() => expect(api.updateDynamicRules).toHaveBeenCalledOnce());
         expect(fetch).not.toHaveBeenCalled();
         expect(api.updateDynamicRules.mock.calls[0][0].addRules[0].condition.initiatorDomains).toEqual(['own-uuid']);
-        expect(api.updateDynamicRules.mock.calls[0][0].addRules).toHaveLength(2);
+        expect(api.updateDynamicRules.mock.calls[0][0].addRules).toHaveLength(3);
         release();
         await request;
         expect(fetch).toHaveBeenCalledWith('https://api.example.com/v1', {method: 'POST'});
@@ -37,7 +37,51 @@ describe('后台请求头同步屏障', () => {
         api.getDynamicRules.mockResolvedValue([{id: 2_763_000}]);
         mocks.subscribe.mock.calls[0][0]();
         await runtimeFetch('https://api.example.com/v1');
-        expect(api.updateDynamicRules).toHaveBeenLastCalledWith({removeRuleIds: [2_763_000], addRules: [expect.objectContaining({condition: expect.objectContaining({regexFilter: '^https?://index-translate\\.bilibili\\.com(?::[0-9]+)?/'})})]});
+        expect(api.updateDynamicRules).toHaveBeenLastCalledWith({removeRuleIds: [2_763_000], addRules: [
+            expect.objectContaining({condition: expect.objectContaining({regexFilter: '^https?://index-translate\\.bilibili\\.com(?::[0-9]+)?/'})}),
+            expect.objectContaining({condition: expect.objectContaining({regexFilter: '^https?://translate\\.hunyuan\\.tencent\\.com(?::[0-9]+)?/'})}),
+        ]});
+    });
+
+    it('Firefox 的 Hy 登录及翻译只在安装扩展来源限定规则后发出；安装失败时明确拒绝', async () => {
+        mocks.config.requestHeaderRules = [];
+        const api = {getDynamicRules: vi.fn().mockResolvedValue([]), updateDynamicRules: vi.fn().mockResolvedValue(undefined)};
+        vi.stubGlobal('browser', {runtime: {getURL: () => 'moz-extension://own-uuid/'}, declarativeNetRequest: api});
+        const fetch = vi.fn().mockResolvedValue(new Response('ok'));
+        vi.stubGlobal('fetch', fetch);
+        installRequestHeaderRuntime();
+        await runtimeFetch('https://translate.hunyuan.tencent.com/api/login/anon', {method: 'POST'});
+        await runtimeFetch('https://translate.hunyuan.tencent.com/api/v1/translate', {method: 'POST'});
+        const rule = api.updateDynamicRules.mock.calls[0][0].addRules.find((candidate: {condition: {regexFilter: string}}) =>
+            candidate.condition.regexFilter.includes('hunyuan'));
+        expect(rule).toMatchObject({
+            action: {type: 'modifyHeaders', requestHeaders: [{header: 'Origin', operation: 'remove'}]},
+            condition: {initiatorDomains: ['own-uuid'], resourceTypes: ['xmlhttprequest']},
+        });
+        const pattern = new RegExp(rule.condition.regexFilter);
+        expect(pattern.test('https://translate.hunyuan.tencent.com/api/login/anon')).toBe(true);
+        expect(pattern.test('https://translate.hunyuan.tencent.com/api/v1/translate')).toBe(true);
+        expect(pattern.test('https://translate.hunyuan.tencent.com.evil.example/api/login/anon')).toBe(false);
+        expect(fetch).toHaveBeenCalledTimes(2);
+
+        api.getDynamicRules.mockRejectedValue(new Error('DNR unavailable'));
+        mocks.config.requestHeaderRules = [{domain: 'new.example', removeOrigin: true, removeReferer: false}];
+        await expect(runtimeFetch('https://translate.hunyuan.tencent.com/api/login/anon')).rejects.toThrow('DNR unavailable');
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it('Firefox 缺少请求头规则能力时不能静默发送 Hy 请求', async () => {
+        mocks.config.requestHeaderRules = [];
+        vi.stubGlobal('browser', {runtime: {getURL: () => 'moz-extension://own-uuid/'}});
+        const fetch = vi.fn().mockResolvedValue(new Response('ok'));
+        vi.stubGlobal('fetch', fetch);
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        installRequestHeaderRuntime();
+        await expect(runtimeFetch('https://translate.hunyuan.tencent.com/api/login/anon')).rejects.toThrow('不支持网络层移除');
+        expect(fetch).not.toHaveBeenCalled();
+        await runtimeFetch('https://other.example/');
+        expect(fetch).toHaveBeenCalledOnce();
+        expect(warn).toHaveBeenCalled();
     });
 
     it('安装失败时阻止网络并重试；后台订阅的失败只输出固定诊断', async () => {

@@ -954,6 +954,13 @@ describe('shared UI actual client SFC lifecycle', () => {
     for (const service of cases) {mounted.props.service = service;await settle();expect(mounted.root.querySelector('svg')).not.toBeNull();expect(mounted.root.querySelector('span')!.getAttribute('aria-hidden')).toBe('true');}
     mounted.props.label = 'Display label';mounted.props.size = 'small';await settle();expect(mounted.root.querySelector('span')!.getAttribute('title')).toBe('Display label');expect(mounted.root.querySelector('.service-brand-icon--small')).not.toBeNull();
   });
+  it('renders the Hy translation icon when the service changes', async () => {
+    const mounted = await mount(ServiceIcon, {service: 'unknown'});
+    mounted.props.service = 'hyTranslation'; await settle();
+    expect(mounted.root.querySelector('.service-brand-icon--blue')).not.toBeNull();
+    expect(mounted.root.querySelectorAll('svg path')).toHaveLength(2);
+    expect(mounted.root.querySelector('[data-service-icon-fallback]')).toBeNull();
+  });
   it('shares the local Bilibili SVG with its free provider and updates fallback decoration reactively', async () => {
     const mounted = await mount(ServiceIcon, {service: 'bilibili', label: 'Bilibili', size: 'small'});
     const svg = mounted.root.querySelector('svg')!.outerHTML;

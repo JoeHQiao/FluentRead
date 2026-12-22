@@ -3003,4 +3003,6 @@ export const ruRULegacyText: Readonly<Record<string, string>> = {
     "免费": "Бесплатно",
     "B站翻译": "Перевод Bilibili",
     "官方免费文本 API，Index-Translate-35B-A3B，无需密钥": "Официальный бесплатный API перевода текста, Index-Translate-35B-A3B, без API-ключа",
+    "腾讯Hy翻译": "Перевод Tencent Hy",
+    "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。": "Веб-сервис перевода Hunyuan Hy. Текст страницы и идентификатор устройства для анонимного входа отправляются в Tencent; ключ API не требуется.",
 };

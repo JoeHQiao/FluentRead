@@ -10,7 +10,7 @@ import {resolveUiLanguageFromLocale, translate} from '@/src/core/i18n';
 
 export const DIAGNOSTIC_CODES = [
   'cancelled', 'offline', 'no-content', 'same-target-language', 'unsupported-page', 'local-file-access-required', 'page-unavailable', 'source-closed', 'context-invalid',
-  'authentication', 'model-configuration', 'configuration', 'configuration-save', 'rate-limit',
+  'authentication', 'anonymous-access', 'model-configuration', 'configuration', 'configuration-save', 'rate-limit',
   BROWSER_TRANSLATION_PREPARATION_REQUIRED, BROWSER_TRANSLATION_UNAVAILABLE,
   'timeout', 'network', 'provider', 'unknown',
 ] as const;
@@ -25,7 +25,7 @@ export interface Diagnostic {
   retryAfterMs?: number;
 }
 export interface DiagnosticContext {
-  reason?: 'no-content' | 'same-target-language' | 'unsupported-page' | 'local-file-access-required' | 'source-closed' | 'configuration' | 'configuration-save' | 'cancelled';
+  reason?: 'no-content' | 'same-target-language' | 'unsupported-page' | 'local-file-access-required' | 'source-closed' | 'configuration' | 'configuration-save' | 'cancelled' | 'anonymous-access';
   online?: boolean;
 }
 
@@ -40,6 +40,7 @@ const actions: Record<DiagnosticCode, DiagnosticAction[]> = {
   'source-closed': ['dismiss'],
   'context-invalid': ['refresh', 'dismiss'],
   authentication: ['services', 'retry', 'dismiss'],
+  'anonymous-access': ['services', 'retry', 'dismiss'],
   'model-configuration': ['services', 'retry', 'dismiss'],
   configuration: ['services', 'retry', 'dismiss'],
   'configuration-save': ['retry', 'dismiss'],

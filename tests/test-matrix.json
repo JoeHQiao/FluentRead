@@ -506,6 +506,7 @@
       "tests/bilingualRemountPerformanceBoundaries.test.ts",
       "tests/chineseUiNamesRegression.test.ts",
       "tests/bilibiliFreeTranslation.test.ts",
+      "tests/hyTranslation.test.ts",
       "tests/documentSelectionRuntime.test.ts",
       "tests/nativePdfSelection.test.ts",
       "tests/nativePdfSelectionPage.test.ts",

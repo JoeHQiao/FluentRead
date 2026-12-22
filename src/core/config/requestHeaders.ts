@@ -5,6 +5,7 @@
  * 模块边界：只处理纯配置，不访问浏览器或网络；网络规则的安装由 platform 和后台组合根负责。
  */
 export const MAX_REQUEST_HEADER_RULES = 100;
+export const MAX_BUILTIN_REQUEST_HEADER_RULES = 2;
 export interface RequestHeaderRule {
     domain: string;
     removeOrigin: boolean;
@@ -30,11 +31,11 @@ export function normalizeRequestHeaderDomain(value: unknown): string | null {
     }
 }
 
-// 后台组合根可额外保留一个内置供应商规则；用户配置仍使用默认的一百项上限。
+// 后台组合根可额外保留内置供应商规则；用户配置仍使用默认的一百项上限。
 export function normalizeRequestHeaderRules(value: unknown, maximum = MAX_REQUEST_HEADER_RULES): RequestHeaderRule[] {
     if (!Array.isArray(value)) return [];
     const rules = new Map<string, RequestHeaderRule>();
-    for (const item of value.slice(0, Math.min(MAX_REQUEST_HEADER_RULES + 1, maximum))) {
+    for (const item of value.slice(0, Math.min(MAX_REQUEST_HEADER_RULES + MAX_BUILTIN_REQUEST_HEADER_RULES, maximum))) {
         if (!item || typeof item !== 'object') continue;
         const domain = normalizeRequestHeaderDomain(item.domain);
         if (!domain) continue;

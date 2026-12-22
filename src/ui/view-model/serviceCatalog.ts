@@ -23,6 +23,8 @@ const serviceWebsites = {
   microsoft: 'https://www.bing.com/translator',
   freeTranslation: serviceGuide,
   bilibili: 'https://github.com/bilibili/Index-Translate',
+  // Hy 网页接口没有供人操作的官网，指向 FluentRead 的翻译引擎配置说明。
+  hyTranslation: serviceGuide,
   myMemory: 'https://mymemory.translated.net/doc/spec.php',
   deepL: 'https://www.deepl.com/en/products/api',
   deeplx: 'https://deeplx.owo.network/',
@@ -175,6 +177,7 @@ const serviceCredentialGuides: Record<string, ServiceCredentialGuide> = {
 const DOCUMENTATION_SERVICES: ReadonlySet<string> = new Set([
   services.freeTranslation,
   services.bilibili,
+  services.hyTranslation,
   services.myMemory,
   services.localTranslation,
 ])

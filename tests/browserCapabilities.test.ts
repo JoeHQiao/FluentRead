@@ -249,6 +249,7 @@ describe('translation service capability contract', () => {
         expect(supportsTranslationBatch(services.deepL)).toBe(true);
         expect(supportsTranslationBatch(services.azureTranslator)).toBe(true);
         expect(supportsTranslationBatch(services.googleCloudTranslation)).toBe(true);
+        expect(supportsTranslationBatch(services.hyTranslation)).toBe(true);
         expect(supportsTranslationBatch(services.deeplx)).toBe(false);
         expect(supportsTranslationBatch(services.chromeTranslator)).toBe(false);
         expect(supportsTranslationBatch(services.tongyi)).toBe(false);
@@ -256,7 +257,7 @@ describe('translation service capability contract', () => {
 
     it('自动合批只用于真正的原生多文本接口，与逐条数组和 AI 协议区分', () => {
         for (const service of [services.google, services.microsoft, services.deepL,
-            services.azureTranslator, services.googleCloudTranslation]) {
+            services.azureTranslator, services.googleCloudTranslation, services.hyTranslation]) {
             expect(supportsNativeTranslationBatch(service)).toBe(true);
         }
         for (const service of [services.freeTranslation, services.bilibili, services.openai,

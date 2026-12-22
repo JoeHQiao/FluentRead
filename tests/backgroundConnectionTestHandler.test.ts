@@ -85,6 +85,18 @@ describe('background connection test handler', () => {
         expect(formatError).toHaveBeenCalledWith('demo', failure);
     });
 
+    it('provider 抛出非对象错误仍返回固定安全失败响应', async () => {
+        const formatError = vi.fn((service: string, error: unknown) => `${service}:${String(error)}`);
+        const handler = createConnectionTestHandler({
+            ready: Promise.resolve(),
+            runConnectionTest: async () => {throw 'raw provider failure'},
+            formatError,
+        });
+        await expect(handler.handle({type: CONNECTION_TEST_MESSAGE_TYPE, service: 'demo'}, undefined))
+            .resolves.toEqual({success: false, error: getDiagnosticText({code: 'unknown'}).title, diagnostic: diagnoseFailure('raw provider failure')});
+        expect(formatError).toHaveBeenCalledWith('demo', 'raw provider failure');
+    });
+
     it('兼容错误格式化器自身抛错仍返回固定安全失败响应', async () => {
         const handler = createConnectionTestHandler({ready: Promise.resolve(),
             runConnectionTest: async () => {throw new Error('private-unknown-failure')},
@@ -123,6 +135,39 @@ describe('background connection test handler', () => {
         expect(response).toEqual({success: false, error: getDiagnosticText({code: expected as 'authentication'}).title, diagnostic: diagnoseFailure(failure)});
         expect(JSON.stringify(response)).not.toMatch(/private|Authorization|Bearer|fixture/u);
         expect(formatError).not.toHaveBeenCalled();
+    });
+
+    it.each([401, 403])('Tencent Hy anonymous-auth rejection %s does not suggest an API key', async statusCode => {
+        const failure = Object.assign(new Error(`腾讯Hy翻译请求失败: ${statusCode}`), {statusCode});
+        const handler = createConnectionTestHandler({
+            ready: Promise.resolve(),
+            runConnectionTest: async () => {throw failure},
+            formatError: (_service, error) => (error as Error).message,
+        });
+        const diagnostic = diagnoseFailure(null, {reason: 'anonymous-access'});
+        await expect(handler.handle({type: CONNECTION_TEST_MESSAGE_TYPE, service: 'hyTranslation'}, undefined))
+            .resolves.toEqual({
+                success: false,
+                error: getDiagnosticText(diagnostic).title,
+                diagnostic,
+            });
+        expect(getDiagnosticText(diagnostic, 'zh-CN').detail).toContain('不需要 API Key');
+    });
+
+    it('Tencent Hy rejection carrying only a bare status field still maps to anonymous access', async () => {
+        const failure = Object.assign(new Error('腾讯Hy翻译请求失败: 403'), {status: 403});
+        const handler = createConnectionTestHandler({
+            ready: Promise.resolve(),
+            runConnectionTest: async () => {throw failure},
+            formatError: (_service, error) => (error as Error).message,
+        });
+        const diagnostic = diagnoseFailure(null, {reason: 'anonymous-access'});
+        await expect(handler.handle({type: CONNECTION_TEST_MESSAGE_TYPE, service: 'hyTranslation'}, undefined))
+            .resolves.toEqual({
+                success: false,
+                error: getDiagnosticText(diagnostic).title,
+                diagnostic,
+            });
     });
 
     it.each([

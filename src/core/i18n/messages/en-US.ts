@@ -3006,4 +3006,6 @@ export const enUSLegacyText: Readonly<Record<string, string>> = {
     "免费": "Free",
     "B站翻译": "Bilibili Translate",
     "官方免费文本 API，Index-Translate-35B-A3B，无需密钥": "Official free text API, Index-Translate-35B-A3B, no API key required",
+    "腾讯Hy翻译": "Tencent Hy Translate",
+    "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。": "Hunyuan Hy web translation endpoint. Page text and an anonymous-login device ID are sent to Tencent; no API key is required.",
 };

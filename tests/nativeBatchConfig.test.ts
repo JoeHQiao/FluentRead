@@ -10,9 +10,9 @@ import {
 import {supportsNativeTranslationBatch} from '@/src/services/translation/capabilities';
 
 describe('原生翻译按服务合批偏好', () => {
-    it('只有五个原生协议服务支持开关，协议能力与用户关闭偏好保持独立', () => {
+    it('六个原生协议服务支持开关（含腾讯Hy批量协议），协议能力与用户关闭偏好保持独立', () => {
         expect(NATIVE_BATCH_TRANSLATION_SERVICES).toEqual([
-            'google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation',
+            'google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation', 'hyTranslation',
         ]);
         for (const service of NATIVE_BATCH_TRANSLATION_SERVICES) {
             expect(isNativeBatchTranslationService(service)).toBe(true);
@@ -56,7 +56,7 @@ describe('原生翻译按服务合批偏好', () => {
         const source = {google: false, microsoft: true, deepL: false, openai: false, unknown: true};
         const normalized = normalizeNativeBatchTranslationEnabled(source);
         expect(normalized).toEqual({
-            google: false, microsoft: true, deepL: false, azureTranslator: true, googleCloudTranslation: true,
+            google: false, microsoft: true, deepL: false, azureTranslator: true, googleCloudTranslation: true, hyTranslation: true,
         });
         expect(normalizeNativeBatchTranslationEnabled(normalized)).toEqual(normalized);
         expect(normalizeConfig({nativeBatchTranslationEnabled: source}).nativeBatchTranslationEnabled).toEqual(normalized);

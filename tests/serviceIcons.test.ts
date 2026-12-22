@@ -24,6 +24,14 @@ afterAll(async () => {await server?.close()})
 const render = (service: string, size = 'small') => renderToString(createSSRApp(component, {service, size}))
 
 describe('local service SVG icons', () => {
+  it('renders the Tencent Hy translation adapter with its local geometry and blue service tone', async () => {
+    const html = await render(services.hyTranslation)
+    expect(html).toContain('service-brand-icon--blue')
+    expect(html).toContain('<svg')
+    expect(html).not.toContain('data-brand-icon')
+    expect(html).not.toContain('data-service-icon-fallback')
+  })
+
   it('renders every built-in provider and custom profile as SVG without letter or network fallbacks', async () => {
     for (const service of [...Object.values(services), 'custom:work', 'custom-script:demo']) {
       const html = await render(service)

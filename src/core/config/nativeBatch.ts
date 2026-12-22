@@ -2,7 +2,7 @@
  * @file src/core/config/nativeBatch.ts
  *
  * 文件职责：统一原生多文本翻译协议的服务名单与按服务保存的合批偏好，让设置可见性和运行时请求决策使用同一领域规则。
- * 主要内容：声明五个可靠原生批量服务，默认全部开启；旧配置缺项及无效值继续使用开启默认值，只有支持服务的自有显式 false 才停用合批。
+ * 主要内容：声明六个可靠原生批量服务（含腾讯Hy翻译的 source_text_list 协议），默认全部开启；旧配置缺项及无效值继续使用开启默认值，只有支持服务的自有显式 false 才停用合批。
  * 模块边界：只处理服务标识和普通配置数据，不读写存储、不发送翻译请求，也不将 AI 多段翻译开关混入原生协议能力。
  */
 
@@ -14,6 +14,7 @@ export const NATIVE_BATCH_TRANSLATION_SERVICES = Object.freeze([
     services.deepL,
     services.azureTranslator,
     services.googleCloudTranslation,
+    services.hyTranslation,
 ]);
 
 const nativeBatchServices = new Set<string>(NATIVE_BATCH_TRANSLATION_SERVICES);

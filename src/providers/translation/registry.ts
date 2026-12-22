@@ -13,6 +13,7 @@ import myMemory from "./mymemory";
 import microsoft from "./microsoft";
 import freeTranslation from "./free-translation";
 import bilibili from "./bilibili-free";
+import hyTranslation from "./hy-translation";
 import deepl from "./deepl";
 import deeplx from "./deeplx";
 import {translateWithOpenAICompatibleAiSdk} from './ai-sdk/openai-compatible';
@@ -54,6 +55,8 @@ const legacyServices: TranslationProviderRegistry<TranslationProviderResult> = {
     [services.microsoft]: microsoft,
     [services.freeTranslation]: freeTranslation,
     [services.bilibili]: bilibili,
+    // Hy 网页接口原生支持批量，直接登记以保留合批能力。
+    [services.hyTranslation]: hyTranslation,
     [services.deepL]: deepl,
     [services.deeplx]: singleTextProvider(deeplx),
     [services.google]: google,

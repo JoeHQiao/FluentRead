@@ -46,6 +46,12 @@ export const serviceOptions = [
         searchTerms: ["免费翻译服务", "免费翻译组合", "Free translation service", "Free translation combo"],
     },
     {value: services.bilibili, label: "B站翻译", description: "官方免费文本 API，Index-Translate-35B-A3B，无需密钥"},
+    {
+        value: services.hyTranslation,
+        label: "腾讯Hy翻译",
+        description: "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。",
+        searchTerms: ["tencent hy hunyuan", "混元", "腾讯翻译"],
+    },
     {value: services.myMemory, label: "MyMemory", description: "官方免费 API，匿名每天 5,000 字符；可选邮箱提升额度。"},
     {value: services.microsoft, label: "微软翻译"},
     {value: services.google, label: "谷歌翻译"},

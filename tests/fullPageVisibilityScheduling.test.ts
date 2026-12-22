@@ -152,8 +152,8 @@ vi.mock("@/src/services/translation/client", () => ({
 vi.mock('@/src/services/translation/capabilities', () => ({
     isTranslationServiceAvailable: () => true,
     supportsNativeTranslationBatch: (service: string) => runtime.nativeBatchEnabled
-        && ['google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation'].includes(service),
-    supportsTranslationBatch: (service: string) => ['google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation', 'freeTranslation', 'bilibili'].includes(service),
+        && ['google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation', 'hyTranslation'].includes(service),
+    supportsTranslationBatch: (service: string) => ['google', 'microsoft', 'deepL', 'azureTranslator', 'googleCloudTranslation', 'hyTranslation', 'freeTranslation', 'bilibili'].includes(service),
 }));
 vi.mock("@/src/services/translation/queue", () => ({
     createTranslationQueueSession: () => ({}),

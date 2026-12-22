@@ -19,8 +19,8 @@ import {
 export const servicesType = {
     // 阵营划分
     machine: new Set([
-        services.myMemory, services.microsoft, services.freeTranslation, services.bilibili, services.deepL, services.deeplx,
-        services.google, services.xiaoniu, services.youdao, services.chromeTranslator,
+        services.myMemory, services.microsoft, services.freeTranslation, services.bilibili, services.hyTranslation,
+        services.deepL, services.deeplx, services.google, services.xiaoniu, services.youdao, services.chromeTranslator,
         services.localTranslation,
         ...cloudVendorServices,
     ]),

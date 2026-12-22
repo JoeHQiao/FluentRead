@@ -11,6 +11,7 @@ export const services = {
     microsoft: "microsoft",
     freeTranslation: "freeTranslation",
     bilibili: "bilibili", // B站官方匿名文本翻译，独立服务与免费池共用适配器
+    hyTranslation: "hyTranslation", // 腾讯混元 Hy 网页翻译，匿名登录即可使用，无需密钥
     myMemory: "myMemory",
     deepL: "deepL",
     deeplx: "deeplx",

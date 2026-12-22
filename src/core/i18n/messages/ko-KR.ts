@@ -3003,4 +3003,6 @@ export const koKRLegacyText: Readonly<Record<string, string>> = {
     "免费": "무료",
     "B站翻译": "Bilibili 번역",
     "官方免费文本 API，Index-Translate-35B-A3B，无需密钥": "공식 무료 텍스트 API, Index-Translate-35B-A3B, API 키 불필요",
+    "腾讯Hy翻译": "Tencent Hy 번역",
+    "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。": "Hunyuan Hy 웹 번역 서비스입니다. 페이지 텍스트와 익명 로그인용 기기 ID가 Tencent로 전송되며 API 키는 필요하지 않습니다.",
 };

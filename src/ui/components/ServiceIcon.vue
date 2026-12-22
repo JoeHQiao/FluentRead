@@ -22,6 +22,7 @@
       <rect x="13" y="13" width="8" height="8" fill="#ffba08" />
     </svg>
     <svg v-else-if="service === 'bilibili' || service === 'bilibiliFree'" viewBox="0 0 24 24" role="img"><path d="M7 6h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Z" /><path d="m8 2 3 4m5-4-3 4M8 11v4m8-4v4m-6 2h4" /></svg>
+    <svg v-else-if="service === 'hyTranslation'" viewBox="0 0 24 24" role="img"><path d="M3 5h10M8 3v2M6.5 5c-.6 3.8-2.4 6.9-4.5 8.8M5 8c1.4 2.9 3.7 5.2 6.5 6.3" /><path d="m12.5 21 5-12 5 12M14.6 17h5.8" /></svg>
     <svg v-else-if="service === 'freeTranslation'" viewBox="0 0 24 24" role="img">
       <path d="M5 7h10M5 12h7M5 17h5" />
       <path d="m15 9 4 3-4 3M19 12H9" />
@@ -103,7 +104,7 @@ const tone = computed(() => {
   if (['openai', 'chatgptPlan', 'azureOpenai', 'newapi'].includes(props.service)) return 'violet'
   if (['deepseek', 'deepL', 'deeplx', 'microsoft', 'freeTranslation', 'myMemory', 'iflyrecFree', 'lindatFree', 'tartuNlpFree'].includes(props.service)) return 'blue'
   if (['gemini', 'google', 'chromeTranslator', 'localTranslation', 'ollama', 'rapidmlx', 'googleCloudTranslation', 'glosbeFree'].includes(props.service)) return 'green'
-  if (['azureTranslator', 'tencent', 'baiduTranslation'].includes(props.service)) return 'blue'
+  if (['azureTranslator', 'tencent', 'baiduTranslation', 'hyTranslation'].includes(props.service)) return 'blue'
   if (['mistral', 'cohere', 'cerebras', 'togetherai', 'fireworks', 'deepinfra', 'perplexity', 'runcrate', 'cloudgpu', 'cheaperinference', 'cheapaimodel'].includes(props.service)) return 'violet'
   return 'rose'
 })
@@ -185,6 +186,7 @@ const brandIcon = computed(() => {
 }
 
 .service-brand-icon[data-service='tencent'],
+.service-brand-icon[data-service='hyTranslation'],
 .service-brand-icon[data-service='azureTranslator'],
 .service-brand-icon[data-service='azureOpenai'] {
   color: #2f6fc3;

@@ -3003,4 +3003,6 @@ export const jaJPLegacyText: Readonly<Record<string, string>> = {
     "免费": "無料",
     "B站翻译": "Bilibili 翻訳",
     "官方免费文本 API，Index-Translate-35B-A3B，无需密钥": "公式無料テキスト API、Index-Translate-35B-A3B、API キー不要",
+    "腾讯Hy翻译": "Tencent Hy 翻訳",
+    "腾讯混元 Hy 网页翻译接口，页面文本和匿名登录设备标识会发送至腾讯服务器，无需密钥。": "Hunyuan Hy のウェブ翻訳サービスです。ページのテキストと匿名ログイン用のデバイス ID が Tencent に送信されます。API キーは不要です。",
 };
